@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 🥺</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+}
+
+.flower {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.8;
+    animation: floatFlower 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.sunflower {
+    font-size: 60px;
+    margin-bottom: 15px;
+    animation: glowSun 2s ease-in-out infinite;
+}
+
+
+
+/* soft glow + pulse */
+@keyframes glowSun {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.4));
+    }
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 15px rgba(255, 200, 0, 0.8));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.4));
+    }
+}
+
+.f1 { top: 10px; left: 10px; }
+.f2 { top: 10px; right: 10px; }
+.f3 { bottom: 10px; right: 20px; }
+
+@keyframes floatFlower {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.screen {
+    display: none;
+    animation: fade 0.5s ease;
+}
+
+.active {
+    display: block;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.primary {
+    background: #ec4899;
+    color: white;
+}
+
+.secondary {
+    background: #334155;
+    color: white;
+}
+
+.highlight {
+    color: #f472b6;
+    font-weight: bold;
+}
+
+#responseText {
+    margin-top: 10px;
+    color: #f472b6;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+    position: absolute;
+    color: #ec4899;
+    animation: floatUp 3s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1;}
+    to { transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+    <h2>Hiii Mohtarma… kya aap humare muafi-name ke liye ready ho? 🥺</h2>
+
+    <button class="primary" onclick="nextScreen(2)">
+        Haan bolo 
+    </button>
+
+   <button class="secondary" onclick="notReady()">
+    Nahi… mood nahi hai 😤
+</button>
+
+    <p id="responseText"></p>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2">
+    <p>Usdin Aapko humare sath among us khelna tha</p>
+    <p>Lekin humare wajah se aapko khelne mila nahi (Skill issue hogaya humara)</p>
+    <p>Phir maine bola ki chalo kuch aur khelte hain… (ML)</p>
+    <p class="highlight">Aur fir waha bhi apan wo match humare wajah se haar gaye 😔</p>
+
+    <button class="primary" onclick="nextScreen(3)">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="screen3">
+    <p>AUR PHIR....</p>
+    <p class="highlight">Hum aapko acche se mana bhi nahi paye</p>
+    <p>Jii ha that’s on me.</p>
+
+    <button class="primary" onclick="nextScreen(4)">Next</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="screen4">
+    <p>Humko aur acche se koshish karni chahiye thi</p>
+    <p>I shouldn’t have just switched the game like that</p>
+    <p>Aur jo game khele usme bhi acche se khelna chahiye tha</p>
+    <p class="highlight">SOOOO.......</p>
+
+    <button class="primary" onclick="nextScreen(5)">Next</button>
+</div>
+
+<!-- Screen 5 (DOODLE) -->
+<div class="screen" id="screen5">
+
+    <!-- Flowers -->
+    <div class="flower f1">🌼</div>
+    <div class="flower f2">🌸</div>
+    <div class="flower f3">🌻</div>
+
+    <h2>So… I tried now.</h2>
+
+    <img src="doodle.jpg"
+         style="
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+         ">
+
+    <button class="primary" onclick="nextScreen(6)">Continue</button>
+</div>
+
+<!-- Screen 6 -->
+<div class="screen" id="screen6">
+    <h1>Kya aap humko maaf karoge? 🥺👉👈</h1>
+
+    <button class="primary" onclick="yesClicked()">Yes 💖</button>
+    <button class="secondary" id="noBtn">No 😤</button>
+</div>
+
+<!-- Screen 7 -->
+<div class="screen" id="screen7">
+
+    <div class="sunflower">🌻</div>
+
+    <h1>Shukriya babbyy. Aap hi ho 😔💕</h1>
+    <p>Agli baar se dhyan rakhege.</p>
+    <p>Shikayat ka mauka nahi aane dege</p>
+
+</div>
+
+<!-- Screen 8 (SURPRISE TEASER) -->
+<div class="screen" id="screen8">
+    <h2>Waise ek aur chhota sa surprise hai aapke liye </h2>
+    <p>Abhi nahi bataunga</p>
+    <p>Bas thoda sa wait karna ❤</p>
+</div>
+
+
+
+</div>
+
+<script>
+function nextScreen(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + n).classList.add('active');
+}
+
+function notReady() {
+    alert("Isliye toh aapko acche se manane ki koshish kar rahe hai hum bbyy 😔");
+}
+
+function yesClicked() {
+    nextScreen(7);
+    startHearts();
+
+    setTimeout(() => {
+        nextScreen(8);
+    }, 8000); // 3 sec delay
+}
+
+const noBtn = document.getElementById('noBtn');
+
+noBtn.addEventListener('mouseover', moveButton);
+noBtn.addEventListener('click', moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function startHearts() {
+    let count = 0;
+
+    const interval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+
+        count++;
+        if (count > 25) clearInterval(interval); // stops after some time
+    }, 300);
+}
+</script>
+
+</body>
+</html>
